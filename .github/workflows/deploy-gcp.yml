@@ -59,7 +59,7 @@ jobs:
         run: |
           gcloud run deploy $SERVICE \
             --project "$PROJECT_ID" \
-            --memory 2Gi \
+            --memory 8Gi \
             --image "$REGION-docker.pkg.dev/$PROJECT_ID/$REPOSITORY/$IMAGE:${{ github.sha }}" \
             --region "$REGION" \
             --platform managed \
