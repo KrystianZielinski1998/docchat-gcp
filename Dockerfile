@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . . 
 
 # Exposing Gradio port 
-EXPOSE 7860 
+EXPOSE 8080 
 
 # Allowing Gradio to accept connections from any host, not just localhost inside the container
 ENV GRADIO_SERVER_NAME="0.0.0.0"

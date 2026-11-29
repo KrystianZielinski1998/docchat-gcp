@@ -196,9 +196,14 @@ def main():
             outputs=[answer_output, verification_output, session_state],
         )
 
-    # Make Gradio listen on all network interfaces (0.0.0.0) and port 7860
-    # to allow external access (e.g., on AWS ECS).
-    demo.launch(server_name="0.0.0.0", server_port=7860)
+    # Make Gradio listen on all network interfaces (0.0.0.0)
+    # Use the port provided by the hosting platform (Cloud Run) or default to 7860 locally.
+    import os
+
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
 
 
 def _get_file_hashes(uploaded_files: list) -> frozenset:

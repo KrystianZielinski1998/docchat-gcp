@@ -5,6 +5,7 @@ chroma_db/
 document_cache/
 venv/
 app.log
+.Dockerfile.swp
 .DS_Store
 .git/
 .gitignore
